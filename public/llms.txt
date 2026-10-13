@@ -27,6 +27,10 @@ Built products (our own):
 Client builds:
 - Vins Fins (https://www.vinsfins.lu): multilingual wine shop & restaurant e-commerce (Next.js, Stripe).
 - La Grocerie (https://www.lagrocerie.lu): farm-to-table grocery & natural-wine e-commerce.
+- Seoto (https://seoto.luxe): website for a Japanese kissaten and listening bar in Neumünster Abbey, in FR / EN / DE, with an agenda fed by the team's Google Calendar.
+
+Client growth work (on a site we did not build):
+- ThéRâPie-Ochaya (https://www.therapie.luxe): SEO, AI visibility (llms.txt, structured data) and server-side sales tracking for a Japanese tea house on Wix.
 
 Contributed to (not our products):
 - LiberClaw (https://liberclaw.ai): a personal AI agent platform built on Aleph; we contributed for years.

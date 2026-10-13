@@ -24,7 +24,7 @@ We build AI agents, chatbots and automations for everyday business use: assistan
 
 ### Digital & growth
 
-Fast, modern websites and e-commerce on Next.js, then made discoverable: SEO plus answer-engine optimization (so AI assistants cite the site), content and analytics. Shipped e-commerce work includes Vins Fins and La Grocerie.
+Fast, modern websites and e-commerce on Next.js, then made discoverable: SEO plus answer-engine optimization (so AI assistants cite the site), content and analytics. Shipped work includes the Vins Fins and La Grocerie e-commerce sites, the Seoto website, and SEO, AI visibility and sales tracking for ThéRâPie-Ochaya.
 
 ### Web3 & on-chain (when it helps)
 
@@ -44,6 +44,11 @@ Projects start from €3,000, scoped and quoted per project. €3,000 is the SME
 
 - Vins Fins (https://www.vinsfins.lu): multilingual wine shop & restaurant e-commerce, built on Next.js with Stripe, Luxembourg VAT, shipping and bookings.
 - La Grocerie (https://www.lagrocerie.lu): farm-to-table grocery & natural-wine e-commerce, sister site to Vins Fins, with real-time stock.
+- Seoto (https://seoto.luxe): website for a Japanese kissaten and listening bar in the old brasserie of Neumünster Abbey, Luxembourg-Grund. Designed and built in the two weeks before opening, in FR / EN / DE, installable as an app, with an agenda fed by the team's Google Calendar, structured data and llms.txt.
+
+## Client growth work
+
+- ThéRâPie-Ochaya (https://www.therapie.luxe): Japanese tea house, restaurant and shop in Luxembourg City, on Wix. We did not build the site: we audited it, then handled SEO across the pages and every shop product, AI visibility (llms.txt and structured data in FR and EN) and server-side sales tracking into GA4 that also catches gift-card sales.
 
 ## Contributed to (not our products)
 
@@ -84,4 +89,4 @@ Founder Clément Fermaud, in Luxembourg, through Commit Media S.à r.l. (RCS Lux
 English (primary), French and German.
 
 **What has Openletz built?**
-Own products: Ophis (intent-based DEX aggregator), Skills.ws (marketplace of skills for AI coding assistants) and Gategram (Telegram-Stars content product). Client builds: Vins Fins and La Grocerie (e-commerce). Openletz has also contributed for years to LiberClaw, LibertAI and Aleph Cloud, which it does not own.
+Own products: Ophis (intent-based DEX aggregator), Skills.ws (marketplace of skills for AI coding assistants) and Gategram (Telegram-Stars content product). Client builds: Vins Fins and La Grocerie (e-commerce) and Seoto (website). Client growth work: SEO, AI visibility and sales tracking for ThéRâPie-Ochaya. Openletz has also contributed for years to LiberClaw, LibertAI and Aleph Cloud, which it does not own.

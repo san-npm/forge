@@ -51,7 +51,7 @@ export const WorkItemSchema = z.object({
 });
 export type WorkItem = z.infer<typeof WorkItemSchema>;
 
-export const WorkSchema = z.array(WorkItemSchema).length(8);
+export const WorkSchema = z.array(WorkItemSchema).length(10);
 
 export const AboutSchema = z.object({
   bioLead: z.string(),

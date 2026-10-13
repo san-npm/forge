@@ -35,14 +35,16 @@ describe('SERVICES', () => {
 });
 
 describe('WORK', () => {
-  it('has the 3 own products, 2 client builds and the 3 contributed projects, in order', () => {
-    expect(WORK).toHaveLength(8);
+  it('has the 3 own products, 3 client builds, 1 client growth project and the 3 contributed projects, in order', () => {
+    expect(WORK).toHaveLength(10);
     expect(WORK.map((w) => w.slug)).toEqual([
       'ophis',
       'skillsws',
       'gategram',
       'vinsfins',
       'lagrocerie',
+      'seoto',
+      'therapie',
       'liberclaw',
       'libertai',
       'alephcloud',
@@ -59,6 +61,8 @@ describe('WORK', () => {
       'web',
       'web',
       'web',
+      'web',
+      'marketing',
       'contributed',
       'contributed',
       'contributed',
@@ -78,8 +82,8 @@ describe('WORK', () => {
     it('marks Gategram, Ophis and Skills.ws as our own products', () => {
       expect(ownProducts.map((w) => w.slug).sort()).toEqual(['gategram', 'ophis', 'skillsws']);
     });
-    it('marks Vins Fins and La Grocerie as client builds', () => {
-      expect(clientBuilds.map((w) => w.slug).sort()).toEqual(['lagrocerie', 'vinsfins']);
+    it('marks Vins Fins, La Grocerie and Seoto as client builds', () => {
+      expect(clientBuilds.map((w) => w.slug).sort()).toEqual(['lagrocerie', 'seoto', 'vinsfins']);
     });
     it('marks LiberClaw, LibertAI and Aleph Cloud as contributed (kind Contributor)', () => {
       expect(contributed.map((w) => w.slug)).toEqual(['liberclaw', 'libertai', 'alephcloud']);

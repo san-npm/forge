@@ -24,6 +24,7 @@ export function WorkFilter({
     { key: 'ai', label: f.ai },
     { key: 'web', label: f.web },
     { key: 'web3', label: f.web3 },
+    { key: 'marketing', label: f.growth },
     { key: 'contributed', label: f.contributed },
   ];
   const [active, setActive] = useState<Tag | 'all'>('all');

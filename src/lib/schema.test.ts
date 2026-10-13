@@ -108,10 +108,10 @@ describe('WorkItemSchema / WorkSchema', () => {
   it('rejects a bad slug', () => {
     expect(WorkItemSchema.safeParse({ ...item, slug: 'Vins Fins' }).success).toBe(false);
   });
-  it('requires exactly 8 items', () => {
+  it('requires exactly 10 items', () => {
     expect(WorkSchema.safeParse([item]).success).toBe(false);
-    expect(WorkSchema.safeParse(Array.from({ length: 7 }, () => item)).success).toBe(false);
-    expect(WorkSchema.safeParse(Array.from({ length: 8 }, () => item)).success).toBe(true);
+    expect(WorkSchema.safeParse(Array.from({ length: 9 }, () => item)).success).toBe(false);
+    expect(WorkSchema.safeParse(Array.from({ length: 10 }, () => item)).success).toBe(true);
   });
 });
 

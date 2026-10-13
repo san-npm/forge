@@ -39,7 +39,7 @@ export const AGENCY_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What has Openletz built?',
-    a: 'Own products: Ophis (intent-based DEX aggregator), Skills.ws (marketplace of skills for AI coding assistants) and Gategram (Telegram-Stars content product). Client builds: Vins Fins and La Grocerie (e-commerce). It has also contributed for years to LiberClaw, LibertAI and Aleph Cloud, which it does not own.',
+    a: 'Own products: Ophis (intent-based DEX aggregator), Skills.ws (marketplace of skills for AI coding assistants) and Gategram (Telegram-Stars content product). Client builds: Vins Fins and La Grocerie (e-commerce) and Seoto (website). Client growth work: SEO, AI visibility and sales tracking for ThéRâPie-Ochaya. It has also contributed for years to LiberClaw, LibertAI and Aleph Cloud, which it does not own.',
   },
 ];
 

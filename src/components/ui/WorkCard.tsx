@@ -18,6 +18,8 @@ export const WORK_SCREENSHOTS: Record<string, string> = {
   ophis: '/work/ophis.webp',
   skillsws: '/work/skills.webp',
   alephcloud: '/work/alephcloud.webp',
+  seoto: '/work/seoto.webp',
+  therapie: '/work/therapie.webp',
 };
 
 /** Mono-uppercase label per work `kind`; unknown kinds upper-case verbatim. */

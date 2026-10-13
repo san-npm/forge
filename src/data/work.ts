@@ -8,7 +8,9 @@ export type { WorkItem };
 // significant: built products first, then client builds, then projects
 // contributed to. `tag` drives the /work filter and the built/client/contributed split:
 //   - built products (Ophis, Skills.ws, Gategram): tag 'web3' / 'ai' / 'web'
-//   - client builds (Vins Fins, La Grocerie): tag 'web'
+//   - client builds (Vins Fins, La Grocerie, Seoto): tag 'web'
+//   - client growth work on a site we did not build (ThéRâPie-Ochaya): tag
+//     'marketing', kind 'Growth & marketing'; kept out of the "Shipped & live" strip
 //   - CONTRIBUTED to, never owned (LiberClaw, LibertAI, Aleph Cloud): tag
 //     'contributed', kind 'Contributor'. Their copy ONLY says the founder
 //     contributed / worked on them for years, never that Openletz built them.
@@ -96,6 +98,40 @@ const WORK_I18N: Record<Locale, WorkItem[]> = {
       ],
       stack: ['Next.js', 'Stripe', 'Vercel KV'],
       tag: 'web',
+    },
+    {
+      slug: 'seoto',
+      name: 'Seoto',
+      kind: 'Client build',
+      link: 'https://seoto.luxe',
+      blurb: 'A Japanese kissaten and listening bar in Neumünster Abbey.',
+      about:
+        "Seoto is a Japanese kissaten and listening bar in the old brasserie of Neumünster Abbey, in Luxembourg's Grund. We designed and built its website in the two weeks before opening day, in three languages, with an agenda the team updates from its own Google Calendar.",
+      did: [
+        'Designed and built the site from scratch, in FR / EN / DE',
+        'Agenda fed live by the team’s Google Calendar',
+        'Installs on a phone like an app',
+        'Structured data, llms.txt and Search Console',
+      ],
+      stack: ['HTML', 'Vercel', 'PWA'],
+      tag: 'web',
+    },
+    {
+      slug: 'therapie',
+      name: 'ThéRâPie-Ochaya',
+      kind: 'Growth & marketing',
+      link: 'https://www.therapie.luxe',
+      blurb: 'SEO, AI visibility and sales tracking for a Japanese tea house.',
+      about:
+        'ThéRâPie-Ochaya is a Japanese tea house, restaurant and shop in Luxembourg City, running on Wix. We did not rebuild the site: we audited it, made it easier to find on Google and in AI assistants, and made sure every online sale shows up in the analytics.',
+      did: [
+        'A full digital audit to start',
+        'SEO across the site and every product in the shop',
+        'AI visibility: llms.txt and structured data in FR and EN',
+        'Server-side sales tracking into GA4, gift cards included',
+      ],
+      stack: ['Wix', 'SEO', 'GA4'],
+      tag: 'marketing',
     },
     {
       slug: 'liberclaw',
@@ -231,6 +267,40 @@ const WORK_I18N: Record<Locale, WorkItem[]> = {
       tag: 'web',
     },
     {
+      slug: 'seoto',
+      name: 'Seoto',
+      kind: 'Projet client',
+      link: 'https://seoto.luxe',
+      blurb: 'Un kissaten japonais et listening bar à l’abbaye de Neumünster.',
+      about:
+        'Seoto est un kissaten japonais et listening bar installé dans l’ancienne brasserie de l’abbaye de Neumünster, dans le Grund. Nous avons conçu et construit son site dans les deux semaines avant l’ouverture, en trois langues, avec un agenda que l’équipe met à jour depuis son propre agenda Google.',
+      did: [
+        'Conçu et développé le site de A à Z, en FR / EN / DE',
+        'Un agenda alimenté en direct par l’agenda Google de l’équipe',
+        'S’installe sur un téléphone comme une application',
+        'Données structurées, llms.txt et Search Console',
+      ],
+      stack: ['HTML', 'Vercel', 'PWA'],
+      tag: 'web',
+    },
+    {
+      slug: 'therapie',
+      name: 'ThéRâPie-Ochaya',
+      kind: 'Croissance & marketing',
+      link: 'https://www.therapie.luxe',
+      blurb: 'SEO, visibilité IA et suivi des ventes pour une maison de thé japonaise.',
+      about:
+        'ThéRâPie-Ochaya est une maison de dégustation japonaise à Luxembourg-Ville (restaurant, thé et boutique) sur Wix. Nous n’avons pas refait le site : nous l’avons audité, rendu plus facile à trouver sur Google et dans les assistants IA, et fait en sorte que chaque vente en ligne remonte dans les statistiques.',
+      did: [
+        'Un audit numérique complet pour commencer',
+        'Le SEO du site et de chaque fiche produit de la boutique',
+        'Visibilité IA : llms.txt et données structurées en FR et EN',
+        'Suivi des ventes côté serveur dans GA4, cartes cadeaux comprises',
+      ],
+      stack: ['Wix', 'SEO', 'GA4'],
+      tag: 'marketing',
+    },
+    {
       slug: 'liberclaw',
       name: 'LiberClaw',
       kind: 'Contributeur',
@@ -362,6 +432,40 @@ const WORK_I18N: Record<Locale, WorkItem[]> = {
       ],
       stack: ['Next.js', 'Stripe', 'Vercel KV'],
       tag: 'web',
+    },
+    {
+      slug: 'seoto',
+      name: 'Seoto',
+      kind: 'Kundenprojekt',
+      link: 'https://seoto.luxe',
+      blurb: 'Ein japanisches Kissaten mit Listening Bar in der Abtei Neumünster.',
+      about:
+        'Seoto ist ein japanisches Kissaten mit Listening Bar in der ehemaligen Brasserie der Abtei Neumünster im Luxemburger Grund. Wir haben die Website in den zwei Wochen vor der Eröffnung entworfen und gebaut, dreisprachig, mit einem Kalender, den das Team aus seinem eigenen Google-Kalender pflegt.',
+      did: [
+        'Website von Grund auf entworfen und gebaut, auf FR / EN / DE',
+        'Kalender live aus dem Google-Kalender des Teams',
+        'Lässt sich wie eine App aufs Handy installieren',
+        'Strukturierte Daten, llms.txt und Search Console',
+      ],
+      stack: ['HTML', 'Vercel', 'PWA'],
+      tag: 'web',
+    },
+    {
+      slug: 'therapie',
+      name: 'ThéRâPie-Ochaya',
+      kind: 'Wachstum & Marketing',
+      link: 'https://www.therapie.luxe',
+      blurb: 'SEO, KI-Sichtbarkeit und Verkaufs-Tracking für ein japanisches Teehaus.',
+      about:
+        'ThéRâPie-Ochaya ist ein japanisches Teehaus mit Restaurant und Shop in Luxemburg-Stadt, auf Wix. Wir haben die Website nicht neu gebaut: Wir haben sie analysiert, bei Google und in KI-Assistenten besser auffindbar gemacht und dafür gesorgt, dass jeder Online-Verkauf in der Statistik ankommt.',
+      did: [
+        'Zum Start ein vollständiges Digital-Audit',
+        'SEO für die ganze Website und jedes Produkt im Shop',
+        'KI-Sichtbarkeit: llms.txt und strukturierte Daten auf FR und EN',
+        'Serverseitiges Verkaufs-Tracking in GA4, Gutscheine inklusive',
+      ],
+      stack: ['Wix', 'SEO', 'GA4'],
+      tag: 'marketing',
     },
     {
       slug: 'liberclaw',

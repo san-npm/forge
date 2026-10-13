@@ -41,7 +41,7 @@ describe('HOME_SECTIONS', () => {
   it('selectedWork carries all WORK items (products, client builds + contributed) and a view-all link', () => {
     const work = HOME_SECTIONS.find((s) => s.type === 'selectedWork');
     if (work?.type !== 'selectedWork') throw new Error('no work');
-    expect(work.items).toHaveLength(8);
+    expect(work.items).toHaveLength(10);
     expect(work.items).toEqual(WORK);
     expect(work.viewAllHref).toBe('/work');
   });
@@ -51,7 +51,7 @@ describe('HOME_SECTIONS', () => {
     if (proof?.type !== 'deeperProof') throw new Error('no deeperProof');
     const products = WORK.filter((w) => w.tag !== 'contributed' && w.tag !== 'marketing').length;
     expect(proof.shippedCount).toBe(products);
-    expect(proof.shippedCount).toBe(5);
+    expect(proof.shippedCount).toBe(6);
     expect(Array.isArray(proof.testimonials)).toBe(true);
   });
 
