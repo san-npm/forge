@@ -9,6 +9,10 @@ const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'tr
 const nextConfig = {
   devIndicators: false,
   cacheComponents: true,
+  // Metadata is static and already in <head> of the cached shell, so bots don't
+  // need a blocking render. A never-matching UA turns off the PPR cache bypass.
+  // ponytail: if a page ever gets dynamic generateMetadata, drop this or LinkedIn/Slack previews may lose og tags.
+  htmlLimitedBots: /^NO_BLOCKING_METADATA_BOTS$/,
   async headers() {
     return [
       {
