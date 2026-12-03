@@ -74,8 +74,12 @@ const nextConfig = {
     };
   },
   async redirects() {
-    // en is unprefixed: /en/* -> /* (308).
-    return [...allRedirects(), { source: '/en/:path*', destination: '/:path*', permanent: true }];
+    // en is unprefixed: /en/* -> /* (308). Bare /en first: under next start '/:path*' gives it an empty Location.
+    return [
+      ...allRedirects(),
+      { source: '/en', destination: '/', permanent: true },
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
+    ];
   },
 };
 
