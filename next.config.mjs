@@ -52,14 +52,26 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      { source: '/.well-known/api-catalog', destination: '/api/well-known/api-catalog' },
-      { source: '/.well-known/openapi.yaml', destination: '/api/well-known/openapi' },
-      { source: '/.well-known/agent-card.json', destination: '/api/well-known/agent-card' },
-    ];
+    return {
+      // Locale + markdown routing (was src/proxy.ts), done by the router with no function.
+      // beforeFiles = the slot Vercel gave the old proxy (before RSC/segment normalization).
+      // Do NOT move the locale rules to afterFiles: Vercel strips /index.rsc there and / RSC/prefetch break.
+      // Order matters: markdown, then '/', then EN; the lookaheads skip /api/md/* and /en.
+      beforeFiles: [
+        { source: '/:path((?!api|admin|_next|_vercel)[^.]*)', has: [{ type: 'header', key: 'accept', value: '(.*,)?\\s*text/markdown.*' }], destination: '/api/md/:path' },
+        { source: '/', destination: '/en' },
+        { source: '/:path((?!(?:en|fr|de|api|admin|_next|_vercel)(?:/|$))[^.]*)', destination: '/en/:path' },
+      ],
+      afterFiles: [
+        { source: '/.well-known/api-catalog', destination: '/api/well-known/api-catalog' },
+        { source: '/.well-known/openapi.yaml', destination: '/api/well-known/openapi' },
+        { source: '/.well-known/agent-card.json', destination: '/api/well-known/agent-card' },
+      ],
+    };
   },
   async redirects() {
-    return allRedirects();
+    // en is unprefixed: /en/* -> /* (308).
+    return [...allRedirects(), { source: '/en/:path*', destination: '/:path*', permanent: true }];
   },
 };
 
