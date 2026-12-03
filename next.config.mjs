@@ -9,6 +9,10 @@ const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === 'tr
 const nextConfig = {
   devIndicators: false,
   cacheComponents: true,
+  // Metadata is static and already in <head> of the cached shell, so bots don't
+  // need a blocking render. A never-matching UA turns off the PPR cache bypass.
+  // ponytail: if a page ever gets dynamic generateMetadata, drop this or LinkedIn/Slack previews may lose og tags.
+  htmlLimitedBots: /^NO_BLOCKING_METADATA_BOTS$/,
   async headers() {
     return [
       {
@@ -52,14 +56,30 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      { source: '/.well-known/api-catalog', destination: '/api/well-known/api-catalog' },
-      { source: '/.well-known/openapi.yaml', destination: '/api/well-known/openapi' },
-      { source: '/.well-known/agent-card.json', destination: '/api/well-known/agent-card' },
-    ];
+    return {
+      // Locale + markdown routing (was src/proxy.ts), done by the router with no function.
+      // beforeFiles = the slot Vercel gave the old proxy (before RSC/segment normalization).
+      // Do NOT move the locale rules to afterFiles: Vercel strips /index.rsc there and / RSC/prefetch break.
+      // Order matters: markdown, then '/', then EN; the lookaheads skip /api/md/* and /en.
+      beforeFiles: [
+        { source: '/:path((?!api|admin|_next|_vercel)[^.]*)', has: [{ type: 'header', key: 'accept', value: '(.*,)?\\s*text/markdown.*' }], destination: '/api/md/:path' },
+        { source: '/', destination: '/en' },
+        { source: '/:path((?!(?:en|fr|de|api|admin|_next|_vercel)(?:/|$))[^.]*)', destination: '/en/:path' },
+      ],
+      afterFiles: [
+        { source: '/.well-known/api-catalog', destination: '/api/well-known/api-catalog' },
+        { source: '/.well-known/openapi.yaml', destination: '/api/well-known/openapi' },
+        { source: '/.well-known/agent-card.json', destination: '/api/well-known/agent-card' },
+      ],
+    };
   },
   async redirects() {
-    return allRedirects();
+    // en is unprefixed: /en/* -> /* (308). Bare /en first: under next start '/:path*' gives it an empty Location.
+    return [
+      ...allRedirects(),
+      { source: '/en', destination: '/', permanent: true },
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
+    ];
   },
 };
 

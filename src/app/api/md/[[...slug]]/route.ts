@@ -9,7 +9,7 @@ function asLocale(lang: string): Locale | undefined {
 }
 
 // Markdown-for-Agents endpoint.
-// The middleware rewrites GETs carrying `Accept: text/markdown` on any locale
+// next.config beforeFiles rewrites requests carrying `Accept: text/markdown` on any locale
 // page to /api/md/<original pathname segments>, which lands here. We return a
 // markdown rendering of the page — blog posts are already MDX, other pages
 // fall back to the curated llms-full.txt.
