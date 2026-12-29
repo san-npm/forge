@@ -52,21 +52,33 @@ paths:
   /api/contact:
     post:
       summary: Submit the contact form
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          description: UUID v4 retained for retries of the same inquiry
+          schema: { type: string, format: uuid }
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [name, email, message]
+              required: [name, email]
               properties:
                 name: { type: string }
                 email: { type: string, format: email }
                 company: { type: string }
+                phone: { type: string }
+                companySize: { type: string }
+                pillar: { type: string }
+                budget: { type: string }
                 message: { type: string }
                 lang: { type: string, enum: [fr, en, lb, de, it, pt] }
       responses:
-        '200': { description: Received }
+        '200': { description: Saved durably (notification may still be pending) }
+        '409': { description: Idempotency key conflicts with prior data }
+        '503': { description: Contact storage unavailable }
         '400': { description: Invalid payload }
         '429': { description: Rate limited }
 `;

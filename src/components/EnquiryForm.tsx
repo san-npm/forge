@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, useRef, type FormEvent, type ReactNode } from 'react';
 import { ContactPayloadSchema, type ContactPayload } from '@/lib/schema';
 import { getUiStrings, type UiStrings } from '@/data/ui';
 import { MagneticButton } from '@/components/ui/MagneticButton';
@@ -18,6 +18,7 @@ export function EnquiryForm({ pillars, ui }: { pillars: string[]; ui?: UiStrings
   const t = ui ?? getUiStrings('en');
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string>('');
+  const attempt = useRef<{ body: string; id: string } | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,10 +44,14 @@ export function EnquiryForm({ pillars, ui }: { pillars: string[]; ui?: UiStrings
     }
 
     try {
+      const body = JSON.stringify(parsed.data);
+      if (!attempt.current || attempt.current.body !== body) {
+        attempt.current = { body, id: crypto.randomUUID() };
+      }
       const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.current.id },
+        body,
       });
       if (res.ok) {
         setStatus('success');
@@ -54,7 +59,7 @@ export function EnquiryForm({ pillars, ui }: { pillars: string[]; ui?: UiStrings
       }
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       setStatus('error');
-      setError(data.error ?? t.enquiryForm.generalError);
+      setError(res.status >= 500 ? t.enquiryForm.generalError : data.error ?? t.enquiryForm.generalError);
     } catch {
       setStatus('error');
       setError(t.enquiryForm.networkError);

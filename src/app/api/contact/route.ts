@@ -1,32 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { promises as fs } from 'fs'
-import path from 'path'
-import { sendNotification } from '@/lib/notifications'
+import { randomUUID } from 'node:crypto'
+import { getContactStore } from '@/lib/contact-store'
+import { attemptContactDelivery } from '@/lib/contact-delivery'
 import { rateLimit } from '@/lib/rateLimit'
 import { ContactPayloadSchema } from '@/lib/schema'
 
-const DATA_FILE = path.join(process.cwd(), 'data', 'contacts.json')
-
-interface ContactEntry {
-  name: string
-  email: string
-  phone?: string
-  company?: string
-  companySize?: string
-  pillar?: string
-  budget?: string
-  message?: string
-  submittedAt: string
-}
-
-async function readContacts(): Promise<ContactEntry[]> {
-  try {
-    const data = await fs.readFile(DATA_FILE, 'utf-8')
-    return JSON.parse(data)
-  } catch {
-    return []
-  }
-}
+export const maxDuration = 30
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
@@ -59,42 +38,30 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
   }
 
-  const { name, email, phone, company, companySize, pillar, budget, message } = parsed.data
-
-  const entry: ContactEntry = {
-    name,
-    email,
-    ...(phone !== undefined && { phone }),
-    ...(company !== undefined && { company }),
-    ...(companySize !== undefined && { companySize }),
-    ...(pillar !== undefined && { pillar }),
-    ...(budget !== undefined && { budget }),
-    ...(message !== undefined && { message }),
-    submittedAt: new Date().toISOString(),
+  const requestedId = req.headers.get('idempotency-key')
+  if (requestedId && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedId)) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+  }
+  const id = requestedId?.toLowerCase() || randomUUID()
+  let inquiry
+  try {
+    inquiry = await getContactStore().save(id, parsed.data)
+  } catch {
+    console.error('[contact]', id, 'storage unavailable')
+    // No false success: only acknowledge once the data has been saved durably.
+    return NextResponse.json({ error: 'Contact service temporarily unavailable' }, { status: 503 })
+  }
+  if (!inquiry) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 409 })
   }
 
-  const contacts = await readContacts()
-  contacts.push(entry)
-
-  await fs.mkdir(path.dirname(DATA_FILE), { recursive: true })
-  await fs.writeFile(DATA_FILE, JSON.stringify(contacts, null, 2))
-
-  // Build notification message context including new qualifying fields.
-  const contextLines: string[] = []
-  if (companySize) contextLines.push(`Company size: ${companySize}`)
-  if (pillar) contextLines.push(`Pillar: ${pillar}`)
-  if (budget) contextLines.push(`Budget: ${budget}`)
-  if (company) contextLines.push(`Company: ${company}`)
-  const fullMessage = [message, contextLines.join(' | ')].filter(Boolean).join('\n') || undefined
-
-  sendNotification({
-    type: 'new_contact',
-    email,
-    name,
-    phone,
-    message: fullMessage,
-    timestamp: entry.submittedAt,
-  })
+  if (inquiry.deliveryStatus === 'pending') {
+    try {
+      await attemptContactDelivery(id)
+    } catch {
+      console.error('[contact]', id, 'delivery pending')
+    }
+  }
 
   return NextResponse.json({ success: true })
 }

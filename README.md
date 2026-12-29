@@ -52,7 +52,7 @@ src/
 │   ├── privacy/page.tsx        # Privacy policy (GDPR-compliant)
 │   ├── terms/page.tsx          # Terms of service
 │   └── api/
-│       ├── contact/route.ts    # Contact form -> data/contacts.json
+│       ├── contact/route.ts    # Contact form -> private PostgreSQL inbox
 │       ├── newsletter/route.ts # Newsletter -> data/newsletter.json
 │       └── blog/route.ts       # Serves blog posts from content/blog/
 ├── components/
@@ -135,3 +135,7 @@ The Results page generates a downloadable report containing:
 - **Styling:** Tailwind CSS only. Custom colors: `primary` (blue) and `accent` (purple)
 - **Client components:** All `.tsx` use `'use client'`. API routes are server-side.
 - **Multilingual content:** Use `t()` for UI strings, `Record<string, string>` for data
+
+## Contact delivery
+
+See [durable contact inbox setup](docs/contact-inbox.md) before deployment.

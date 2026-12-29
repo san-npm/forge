@@ -60,6 +60,24 @@ describe('EnquiryForm', () => {
     expect(await screen.findByText(/business day|thanks|got it/i)).toBeInTheDocument();
   });
 
+  it('keeps the same idempotency key after a retry with unchanged fields', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+      .mockRejectedValueOnce(new Error('network error'))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
+    const user = userEvent.setup();
+    render(<EnquiryForm pillars={CONTACT.types} />);
+    await user.type(screen.getByLabelText(/name/i), 'Ada');
+    await user.type(screen.getByLabelText(/email/i), 'ada@example.com');
+    await user.click(screen.getByRole('button', { name: /start a project/i }));
+    await screen.findByRole('alert');
+    await user.click(screen.getByRole('button', { name: /start a project/i }));
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    const key1 = new Headers(fetchSpy.mock.calls[0][1]?.headers).get('idempotency-key');
+    const key2 = new Headers(fetchSpy.mock.calls[1][1]?.headers).get('idempotency-key');
+    expect(key1).toMatch(/^[a-f0-9-]{36}$/);
+    expect(key2).toBe(key1);
+  });
+
   it('surfaces the 429 rate-limit error', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ error: 'Too many requests' }), { status: 429 }),

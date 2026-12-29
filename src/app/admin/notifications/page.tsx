@@ -3,6 +3,13 @@
 import { useState } from 'react'
 
 interface Contact {
+  id?: string
+  deliveryStatus?: 'pending' | 'delivered'
+  attempts?: number
+  company?: string
+  companySize?: string
+  pillar?: string
+  budget?: string
   name: string
   email: string
   phone?: string
@@ -45,6 +52,29 @@ export default function AdminNotificationsPage() {
       const json = await res.json()
       setData(json)
       setAuthenticated(true)
+    } catch {
+      setError('Network error')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function retryNotification(id: string) {
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch('/api/notifications', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        setError('Notification retry failed')
+        return
+      }
+      await fetchNotifications()
+      if (json.status !== 'delivered') setError('Notification remains pending or is already being processed.')
     } catch {
       setError('Network error')
     } finally {
@@ -97,6 +127,8 @@ export default function AdminNotificationsPage() {
           </button>
         </div>
 
+        {error && <p role="alert" className="text-red-400 text-sm mb-4">{error}</p>}
+
         {/* Summary cards */}
         {data && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
@@ -120,7 +152,7 @@ export default function AdminNotificationsPage() {
             ) : (
               <div className="space-y-3">
                 {data.contacts.map((contact, i) => (
-                  <div key={i} className="bg-surface rounded-xl p-5 shadow-sm border border-hairline">
+                  <div key={contact.id ?? i} className="bg-surface rounded-xl p-5 shadow-sm border border-hairline">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-3 mb-1">
@@ -130,11 +162,29 @@ export default function AdminNotificationsPage() {
                             <span className="text-sm text-text-dim">{contact.phone}</span>
                           )}
                         </div>
+                        {[contact.company, contact.companySize, contact.pillar, contact.budget].some(Boolean) && (
+                          <p className="text-sm text-text-dim mt-1">
+                            {[contact.company, contact.companySize, contact.pillar, contact.budget].filter(Boolean).join(' · ')}
+                          </p>
+                        )}
                         {contact.message && (
                           <p className="text-sm text-text-dim mt-1">{contact.message}</p>
                         )}
                       </div>
-                      <span className="text-xs text-text-dim whitespace-nowrap">{formatDate(contact.submittedAt)}</span>
+                      <div className="text-right shrink-0">
+                        <span className="block text-xs text-text-dim">{formatDate(contact.submittedAt)}</span>
+                        {contact.deliveryStatus && (
+                          <span className="block text-xs text-text-dim mt-1">
+                            Notification: {contact.deliveryStatus} ({contact.attempts ?? 0} attempts)
+                          </span>
+                        )}
+                        {contact.deliveryStatus === 'pending' && contact.id && (
+                          <button type="button" disabled={loading} onClick={() => retryNotification(contact.id!)}
+                            className="text-xs text-accent mt-2 disabled:opacity-50">
+                            Retry notification
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ))}

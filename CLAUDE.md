@@ -56,9 +56,9 @@ npm run test:e2e   # Playwright E2E
 
 | Route | Method | Purpose |
 |-------|--------|---------|
-| `/api/contact` | POST | Enquiry form → `data/contacts.json` + Telegram/webhook fan-out; validated by `ContactPayloadSchema` |
+| `/api/contact` | POST | Enquiry form → durable PostgreSQL inbox + verified Telegram/webhook delivery; validated by `ContactPayloadSchema` |
 | `/api/newsletter` | POST | Newsletter signup, deduped; validated by `NewsletterSchema` |
 | `/api/md/[[...slug]]` | GET | Markdown rendering of pages for AI crawlers |
 | `/api/well-known/*` | GET | RFC 9727 agent-discovery (openapi, api-catalog) |
 
-Serverless FS is ephemeral — the Telegram/webhook notification is the durable lead trail; confirm `TELEGRAM_BOT_TOKEN`/`CHAT_ID`, `NOTIFICATION_WEBHOOK_URL`, `ADMIN_TOKEN` env vars in production.
+Contact enquiries require a private PostgreSQL database (`CONTACT_DATABASE_URL`), migrated via `db/contact-inquiries.sql`; see `docs/contact-inbox.md` before deployment. The newsletter remains separate and retains its legacy implementation.
